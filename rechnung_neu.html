@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block inhalt %}
+<h1>Neue Rechnung</h1>
+{% if not kunden or not produkte %}
+  <p class="leer">Bitte zuerst mindestens einen Kunden und ein Produkt anlegen.</p>
+{% else %}
+<form class="box" method="post">
+  <p><label>Kunde:
+    <select name="kunde_id" required>
+      <option value="">-- bitte wählen --</option>
+      {% for id, name in kunden %}<option value="{{ id }}">{{ name }}</option>{% endfor %}
+    </select></label></p>
+  {% for i in zeilen %}
+  <p>
+    <select name="produkt_{{ i }}">
+      <option value="">-- Produkt --</option>
+      {% for id, name, preis, bestand in produkte %}
+      <option value="{{ id }}">{{ name }} ({{ "%.2f"|format(preis) }} EUR, Bestand: {{ bestand }})</option>
+      {% endfor %}
+    </select>
+    <input name="menge_{{ i }}" type="number" min="1" placeholder="Menge">
+  </p>
+  {% endfor %}
+  <button type="submit">Rechnung erstellen</button>
+</form>
+{% endif %}
+{% endblock %}

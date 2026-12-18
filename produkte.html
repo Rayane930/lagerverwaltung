@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block inhalt %}
+<h1>Produkte</h1>
+<form class="box" method="post">
+  <input name="name" placeholder="Name" required>
+  <input name="preis" placeholder="Preis (EUR)" required>
+  <input name="bestand" type="number" min="0" placeholder="Bestand" required>
+  <button type="submit">Produkt anlegen</button>
+</form>
+{% if produkte %}
+<table>
+  <tr><th>ID</th><th>Name</th><th class="zahl">Preis (EUR)</th><th class="zahl">Bestand</th></tr>
+  {% for id, name, preis, bestand in produkte %}
+  <tr><td>{{ id }}</td><td>{{ name }}</td>
+      <td class="zahl">{{ "%.2f"|format(preis) }}</td><td class="zahl">{{ bestand }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="leer">Noch keine Produkte vorhanden.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block inhalt %}
+<h1>Rechnungen</h1>
+{% if rechnungen %}
+<table>
+  <tr><th>Nr.</th><th>Datum</th><th>Kunde</th><th class="zahl">Summe (EUR)</th><th></th></tr>
+  {% for id, datum, kunde, summe in rechnungen %}
+  <tr><td>{{ id }}</td><td>{{ datum }}</td><td>{{ kunde }}</td>
+      <td class="zahl">{{ "%.2f"|format(summe) }}</td>
+      <td><a href="{{ url_for('rechnung_zeigen', rechnung_id=id) }}">anzeigen</a></td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="leer">Noch keine Rechnungen vorhanden.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block inhalt %}
+<h1>Kunden</h1>
+<form class="box" method="post">
+  <input name="name" placeholder="Kundenname" required>
+  <button type="submit">Kunde anlegen</button>
+</form>
+{% if kunden %}
+<table>
+  <tr><th>ID</th><th>Name</th></tr>
+  {% for id, name in kunden %}<tr><td>{{ id }}</td><td>{{ name }}</td></tr>{% endfor %}
+</table>
+{% else %}<p class="leer">Noch keine Kunden vorhanden.</p>{% endif %}
+{% endblock %}
